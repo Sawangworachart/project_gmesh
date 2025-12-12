@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (mysqli_num_rows($result) == 1) {
         $row = mysqli_fetch_assoc($result);
         $is_password_correct = false;
-        
+
         if (password_verify($password, $row['password'])) {
             $is_password_correct = true;
         } elseif ($password === $row['password']) {
@@ -50,6 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
+
     <style>
         :root {
             --glass-bg: rgba(255, 255, 255, 0.05);
@@ -76,7 +77,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         body {
             font-family: 'Kanit', sans-serif;
-            background-color: #0f172a; /* พื้นหลังสีเข้มทึบ */
+            background-color: #0f172a;
+            /* พื้นหลังสีเข้มทึบ */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -114,8 +116,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         @keyframes floatOrb {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(30px, 50px); }
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, 50px);
+            }
         }
 
         /* --- Glass Card Style --- */
@@ -125,21 +132,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             width: 90%;
             max-width: 420px;
             padding: 50px 40px;
-            
+
             /* Glassmorphism Core */
             background: var(--glass-bg);
-            backdrop-filter: blur(20px); /* ความเบลอของกระจก */
+            backdrop-filter: blur(20px);
+            /* ความเบลอของกระจก */
             -webkit-backdrop-filter: blur(20px);
-            
+
             /* Borders: เน้นขอบบนและซ้ายเพื่อให้ดูมีแสงตกกระทบ (Light source) */
             border-radius: 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.4);
             border-left: 1px solid rgba(255, 255, 255, 0.4);
             border-right: 1px solid rgba(255, 255, 255, 0.1);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            
+
             box-shadow: var(--glass-shadow);
-            overflow: hidden; /* เพื่อตัดแสงเงาสะท้อนที่เกินขอบ */
+            overflow: hidden;
+            /* เพื่อตัดแสงเงาสะท้อนที่เกินขอบ */
         }
 
         /* Reflection Effect (แสงพาดผ่านกระจก) */
@@ -150,21 +159,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             left: -50%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(
-                to right, 
-                transparent, 
-                rgba(255, 255, 255, 0.1), 
-                transparent
-            );
+            background: linear-gradient(to right,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent);
             transform: skewX(-25deg);
-            pointer-events: none; /* เพื่อให้คลิกทะลุแสงเงาได้ */
+            pointer-events: none;
+            /* เพื่อให้คลิกทะลุแสงเงาได้ */
             animation: shine 8s infinite;
         }
 
         @keyframes shine {
-            0% { left: -100%; opacity: 0; }
-            20% { opacity: 1; }
-            50%, 100% { left: 200%; opacity: 0; }
+            0% {
+                left: -100%;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            50%,
+            100% {
+                left: 200%;
+                opacity: 0;
+            }
         }
 
         .login-header {
@@ -177,7 +196,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             max-width: 180px;
             height: auto;
             margin-bottom: 15px;
-            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3)); /* ทำให้โลโก้ดูเรืองแสงนิดๆ */
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            /* ทำให้โลโก้ดูเรืองแสงนิดๆ */
         }
 
         /* --- Input Styles --- */
@@ -189,11 +209,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .input-field {
             width: 100%;
             padding: 15px 15px 15px 50px;
-            background: rgba(0, 0, 0, 0.2); /* พื้นหลัง Input สีดำจางๆ */
+            background: rgba(0, 0, 0, 0.2);
+            /* พื้นหลัง Input สีดำจางๆ */
             border: none;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.2); /* เส้นขอบล่าง */
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            /* เส้นขอบล่าง */
             border-radius: 8px 8px 0 0;
-            
+
             color: white;
             font-size: 1rem;
             font-family: 'Kanit', sans-serif;
@@ -221,7 +243,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             font-size: 1.1rem;
         }
 
-        .input-field:focus + .input-icon {
+        .input-field:focus+.input-icon {
             color: #008DDA;
             text-shadow: 0 0 8px rgba(0, 141, 218, 0.6);
         }
@@ -254,8 +276,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             width: 100%;
             padding: 15px;
             background: linear-gradient(135deg, #008DDA 0%, #005f9e 100%);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 30px; /* ปุ่มมนแบบแคปซูล */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            /* ปุ่มมนแบบแคปซูล */
             color: white;
             font-size: 1.1rem;
             font-weight: 500;
@@ -285,25 +308,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     </style>
 </head>
+
 <body>
 
     <div class="background-orb orb-1"></div>
     <div class="background-orb orb-2"></div>
-    
+
     <div class="login-card">
         <div class="login-header">
             <img src="images/Logo.png" alt="GMesH Logo" class="login-logo">
         </div>
 
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
-            
+
             <div class="form-group">
-                <input type="text" id="username" name="username" class="input-field" placeholder="ชื่อผู้ใช้งาน" required autocomplete="off">
+                <input type="text" id="username" name="username" class="input-field" placeholder="ชื่อผู้ใช้งาน"
+                    required autocomplete="off">
                 <i class="fas fa-user input-icon"></i>
             </div>
 
             <div class="form-group">
-                <input type="password" id="password" name="password" class="input-field" placeholder="รหัสผ่าน" required>
+                <input type="password" id="password" name="password" class="input-field" placeholder="รหัสผ่าน"
+                    required>
                 <i class="fas fa-lock input-icon"></i>
             </div>
 
@@ -313,21 +339,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <span>จำรหัสผ่าน</span>
                 </label>
             </div>
-
             <button type="submit" class="login-button">เข้าสู่ระบบ</button>
         </form>
-        
     </div>
-
     <script>
-        <?php if(!empty($error_msg)): ?>
+        <?php if (!empty($error_msg)): ?>
             Swal.fire({
                 icon: 'error',
                 title: 'เข้าสู่ระบบไม่สำเร็จ',
                 text: '<?php echo $error_msg; ?>',
                 background: '#0f172a', /* สีพื้นหลัง SweetAlert ให้เข้ากับธีม */
                 color: '#fff',
-                confirmButtonColor: '#008DDA', 
+                confirmButtonColor: '#008DDA',
                 confirmButtonText: 'ตกลง',
                 backdrop: `rgba(0,0,0,0.6)`
             });
@@ -335,4 +358,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </script>
 
 </body>
+
 </html>

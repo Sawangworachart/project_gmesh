@@ -4,23 +4,23 @@
 // [Global Function] สำหรับการลบ (เรียกใช้โดยปุ่มลบใน HTML)
 // ----------------------------------------------------------------------
 function deleteProject(id) {
-    if(!confirm("ยืนยันการลบโครงการนี้?")) return;
+    if (!confirm("ยืนยันการลบโครงการนี้?")) return;
 
     const formData = new FormData();
     formData.append('action', 'delete');
     formData.append('id', id);
 
     fetch('pm_project.php', { method: 'POST', body: formData })
-    .then(res => res.json())
-    .then(data => {
-        if (data.success) {
-            alert(data.message);
-            window.location.reload();
-        } else {
-            alert(data.message);
-        }
-    })
-    .catch(err => console.error('Error:', err));
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                window.location.reload();
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(err => console.error('Error:', err));
 }
 
 // ----------------------------------------------------------------------
@@ -53,7 +53,7 @@ function openModal(action, id = null) {
 
         // ค้นหาข้อมูลจาก Global Variable ที่ PHP ส่งมา
         const project = window.ALL_PROJECTS_DATA.find(p => p.pmproject_id == id);
-        
+
         if (project) {
             document.getElementById("pmprojectIdInput").value = project.pmproject_id;
             document.getElementById("project_name").value = project.project_name;
@@ -70,7 +70,7 @@ function openModal(action, id = null) {
             return;
         }
     }
-    
+
     MODAL.classList.add("show");
 }
 
@@ -83,7 +83,7 @@ function openMAModal(projectId, projectName) {
     document.getElementById('maModalTitle').innerText = projectName;
     document.getElementById('current_ma_project_id').value = projectId;
     modal.classList.add('show');
-    
+
     // โหลดข้อมูลตาราง
     loadMATable(projectId);
 }
@@ -101,23 +101,23 @@ function loadMATable(projectId) {
     formData.append('pmproject_id', projectId);
 
     fetch('pm_project.php', { method: 'POST', body: formData })
-    .then(res => res.json())
-    .then(data => {
-        tbody.innerHTML = '';
-        if (data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#999;">ยังไม่มีกำหนดการ MA</td></tr>';
-            return;
-        }
-        
-        // เรียงวันที่ล่าสุดอยู่ล่าง เพื่อให้ง่ายต่อการดูไทม์ไลน์ หรือแล้วแต่ชอบ
-        // data.sort((a, b) => new Date(a.ma_date) - new Date(b.ma_date));
+        .then(res => res.json())
+        .then(data => {
+            tbody.innerHTML = '';
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#999;">ยังไม่มีกำหนดการ MA</td></tr>';
+                return;
+            }
 
-        data.forEach(item => {
-            const dateObj = new Date(item.ma_date);
-            const dateStr = dateObj.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
-            
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
+            // เรียงวันที่ล่าสุดอยู่ล่าง เพื่อให้ง่ายต่อการดูไทม์ไลน์ หรือแล้วแต่ชอบ
+            // data.sort((a, b) => new Date(a.ma_date) - new Date(b.ma_date));
+
+            data.forEach(item => {
+                const dateObj = new Date(item.ma_date);
+                const dateStr = dateObj.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
                 <td>${dateStr}</td>
                 <td>${item.note || '-'}</td>
                 <td style="text-align:center;">
@@ -126,19 +126,19 @@ function loadMATable(projectId) {
                     </button>
                 </td>
             `;
-            tbody.appendChild(tr);
-        });
+                tbody.appendChild(tr);
+            });
 
-        // อัปเดตวันอ้างอิงในช่องคำนวณให้เป็นวันล่าสุดที่มีอยู่ (Optional)
-        if(data.length > 0) {
-            const lastDate = data[data.length - 1].ma_date;
-            document.getElementById('calc_base_date').value = lastDate;
-        }
-    })
-    .catch(err => {
-        console.error(err);
-        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:red;">เกิดข้อผิดพลาดในการโหลด</td></tr>';
-    });
+            // อัปเดตวันอ้างอิงในช่องคำนวณให้เป็นวันล่าสุดที่มีอยู่ (Optional)
+            if (data.length > 0) {
+                const lastDate = data[data.length - 1].ma_date;
+                document.getElementById('calc_base_date').value = lastDate;
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:red;">เกิดข้อผิดพลาดในการโหลด</td></tr>';
+        });
 }
 
 function calculateAndAddMA() {
@@ -154,7 +154,7 @@ function calculateAndAddMA() {
     // คำนวณวันที่ (Base Date + Interval Months)
     const date = new Date(baseDateVal);
     date.setMonth(date.getMonth() + interval);
-    
+
     // แปลงกลับเป็น String YYYY-MM-DD
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -169,38 +169,38 @@ function calculateAndAddMA() {
     formData.append('note', `รอบ ${interval} เดือน`);
 
     fetch('pm_project.php', { method: 'POST', body: formData })
-    .then(res => res.json())
-    .then(res => {
-        if (res.success) {
-            loadMATable(projectId); // โหลดตารางใหม่
-        } else {
-            alert('บันทึกไม่สำเร็จ: ' + res.message);
-        }
-    });
+        .then(res => res.json())
+        .then(res => {
+            if (res.success) {
+                loadMATable(projectId); // โหลดตารางใหม่
+            } else {
+                alert('บันทึกไม่สำเร็จ: ' + res.message);
+            }
+        });
 }
 
 function deleteMA(maId) {
     if (!confirm('ยืนยันการลบกำหนดการนี้?')) return;
-    
+
     const formData = new FormData();
     formData.append('action', 'delete_ma');
     formData.append('ma_id', maId);
     const projectId = document.getElementById('current_ma_project_id').value;
 
     fetch('pm_project.php', { method: 'POST', body: formData })
-    .then(res => res.json())
-    .then(res => {
-        if (res.success) loadMATable(projectId);
-        else alert('ลบไม่สำเร็จ: ' + res.message);
-    });
+        .then(res => res.json())
+        .then(res => {
+            if (res.success) loadMATable(projectId);
+            else alert('ลบไม่สำเร็จ: ' + res.message);
+        });
 }
 
 // Event Listeners
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const projectModal = document.getElementById("projectModal");
     const maModal = document.getElementById("maModal");
 
-    window.onclick = function(event) {
+    window.onclick = function (event) {
         if (event.target == projectModal) closeModal();
         if (event.target == maModal) closeMAModal();
     }

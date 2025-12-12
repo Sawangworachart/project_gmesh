@@ -35,7 +35,7 @@ $sql_pm_status = "SELECT status, COUNT(*) as count FROM pm_project GROUP BY stat
 $result_pm_status = $conn->query($sql_pm_status);
 $pm_status_labels = [];
 $pm_status_data = [];
-while($row = $result_pm_status->fetch_assoc()) {
+while ($row = $result_pm_status->fetch_assoc()) {
     $pm_status_labels[] = $row['status'];
     $pm_status_data[] = $row['count'];
 }
@@ -45,8 +45,8 @@ $sql_service_status = "SELECT status, COUNT(*) as count FROM service_project GRO
 $result_service_status = $conn->query($sql_service_status);
 $service_labels = [];
 $service_data = [];
-while($row = $result_service_status->fetch_assoc()) {
-    $service_labels[] = $row['status']; 
+while ($row = $result_service_status->fetch_assoc()) {
+    $service_labels[] = $row['status'];
     $service_data[] = $row['count'];
 }
 
@@ -62,28 +62,30 @@ $conn->close();
 
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard | Management System</title>
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="CSS/dashboard.css">
-    
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
+
     <script>
         // กำหนด Global Variables ให้ dashboard.js เรียกใช้
         window.pmLabels = <?php echo json_encode($pm_status_labels); ?>;
         window.pmData = <?php echo json_encode($pm_status_data); ?>;
-        
+
         window.serviceLabels = <?php echo json_encode($service_labels); ?>;
         window.serviceData = <?php echo json_encode($service_data); ?>;
     </script>
-    
+
     <script src="js/dashboard.js"></script>
 </head>
 
@@ -92,13 +94,13 @@ $conn->close();
     <?php include 'sidebar.php'; ?>
 
     <div class="main-content">
-        
+
         <div class="dashboard-header">
             <div>
                 <h1>Dashboard Overview</h1>
                 <p>ยินดีต้อนรับเข้าสู่ระบบบริหารจัดการโครงการและงานบริการ</p>
             </div>
-            </div>
+        </div>
 
         <div class="stats-grid">
             <div class="stat-card card-blue">
@@ -143,7 +145,7 @@ $conn->close();
         </div>
 
         <div class="charts-grid">
-            
+
             <div class="content-card">
                 <div class="card-header">
                     <h3><i class="fas fa-chart-pie"></i> สถานะโครงการ PM (PM Status)</h3>
@@ -181,35 +183,41 @@ $conn->close();
                     </thead>
                     <tbody>
                         <?php if ($result_recent->num_rows > 0): ?>
-                            <?php while($row = $result_recent->fetch_assoc()): 
+                            <?php while ($row = $result_recent->fetch_assoc()):
                                 // Determine Badge Color
                                 $badgeClass = 'badge-onsite';
-                                if($row['status'] == 'Remote') $badgeClass = 'badge-remote';
-                                if($row['status'] == 'Subcontractor') $badgeClass = 'badge-sub';
-                            ?>
-                            <tr>
-                                <td data-label="วันที่แจ้ง">
-                                    <div style="font-weight: 500; color: #333;">
-                                        <?php echo date('d/m/Y', strtotime($row['start_date'])); ?>
-                                    </div>
-                                </td>
-                                <td data-label="ลูกค้า"><?php echo htmlspecialchars($row['customers_name']); ?></td>
-                                <td data-label="โครงการ/เรื่อง" class="user-info">
-                                    <span style="font-weight: 600; color: var(--primary-dark);">
-                                        <?php echo htmlspecialchars($row['project_name']); ?>
-                                    </span>
-                                    <small><?php echo htmlspecialchars($row['equipment']); ?></small>
-                                </td>
-                                <td data-label="สถานะ">
-                                    <span class="status-badge <?php echo $badgeClass; ?>">
-                                        <?php echo htmlspecialchars($row['status']); ?>
-                                    </span>
-                                </td>
-                                <td data-label="ผู้รับผิดชอบ"><i class="fas fa-user-circle" style="color: #ccc;"></i> Admin</td> 
-                            </tr>
+                                if ($row['status'] == 'Remote')
+                                    $badgeClass = 'badge-remote';
+                                if ($row['status'] == 'Subcontractor')
+                                    $badgeClass = 'badge-sub';
+                                ?>
+                                <tr>
+                                    <td data-label="วันที่แจ้ง">
+                                        <div style="font-weight: 500; color: #333;">
+                                            <?php echo date('d/m/Y', strtotime($row['start_date'])); ?>
+                                        </div>
+                                    </td>
+                                    <td data-label="ลูกค้า"><?php echo htmlspecialchars($row['customers_name']); ?></td>
+                                    <td data-label="โครงการ/เรื่อง" class="user-info">
+                                        <span style="font-weight: 600; color: var(--primary-dark);">
+                                            <?php echo htmlspecialchars($row['project_name']); ?>
+                                        </span>
+                                        <small><?php echo htmlspecialchars($row['equipment']); ?></small>
+                                    </td>
+                                    <td data-label="สถานะ">
+                                        <span class="status-badge <?php echo $badgeClass; ?>">
+                                            <?php echo htmlspecialchars($row['status']); ?>
+                                        </span>
+                                    </td>
+                                    <td data-label="ผู้รับผิดชอบ"><i class="fas fa-user-circle" style="color: #ccc;"></i> Admin
+                                    </td>
+                                </tr>
                             <?php endwhile; ?>
                         <?php else: ?>
-                            <tr><td colspan="5" style="text-align:center; padding: 30px; color: #999;">ไม่มีข้อมูลงานบริการล่าสุด</td></tr>
+                            <tr>
+                                <td colspan="5" style="text-align:center; padding: 30px; color: #999;">
+                                    ไม่มีข้อมูลงานบริการล่าสุด</td>
+                            </tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -218,4 +226,5 @@ $conn->close();
 
     </div>
 </body>
+
 </html>
