@@ -1,0 +1,313 @@
+/* product.css */
+
+:root {
+    --primary: #5599ff;
+    --primary-dark: #3a75c4;
+    --secondary: #6c757d;
+    --danger: #e74c3c;
+    --warning: #f1c40f;
+    --light: #f8f9fa;
+    --dark: #2c3e50;
+    --card-bg: #ffffff;
+    --border-radius: 12px;
+    --shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    /* --- ปรับปรุงพื้นหลัง: Gradient เคลื่อนไหว (ตามความต้องการ) --- */
+    background: linear-gradient(270deg, #f5f7fa, #e0e9f1, #f5f7fa, #e0e9f1);
+    background-size: 400% 400%;
+    animation: GradientMovement 15s ease infinite; 
+    background-color: #f4f6f9; /* Fallback */
+    /* ----------------------------------------------------------------- */
+    margin: 0;
+    color: #333;
+    min-height: 100vh; /* เพื่อให้ Gradient ครอบคลุมทั้งหน้าจอ */
+}
+
+/* Keyframes สำหรับการเคลื่อนไหวของพื้นหลัง */
+@keyframes GradientMovement {
+    0% { background-position: 0% 50%; } 
+    50% { background-position: 100% 50%; } 
+    100% { background-position: 0% 50%; } 
+}
+
+/* --- Main Layout --- */
+.main-content {
+    padding: 10px;
+    /* Sidebar margin handled externally */
+}
+
+/* --- Page Header --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: var(--card-bg);
+    padding: 20px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary);
+}
+.page-title h2 { margin: 0; font-size: 1.6rem; color: var(--dark); font-weight: 600; }
+.page-title span { color: #888; font-size: 0.95rem; }
+
+.btn-add {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white; border: none; padding: 12px 25px;
+    border-radius: 50px; cursor: pointer; font-size: 1rem; font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 4px 10px rgba(85, 153, 255, 0.4);
+    transition: all 0.3s ease;
+}
+.btn-add:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(85, 153, 255, 0.5); }
+
+/* --- Content Card --- */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.toolbar {
+    padding: 20px 30px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.search-box {
+    position: relative;
+    width: 300px;
+}
+.search-box input {
+    width: 100%; padding: 10px 15px 10px 40px;
+    border: 1px solid #e0e0e0; border-radius: 50px;
+    font-family: inherit; transition: 0.3s;
+    background: #fafafa;
+}
+.search-box input:focus { border-color: var(--primary); background: white; outline: none; }
+.search-box i {
+    position: absolute; left: 15px; top: 50%;
+    transform: translateY(-50%); color: #aaa;
+}
+
+/* --- Table --- */
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+
+thead th {
+    background-color: #f8f9fc;
+    color: var(--dark);
+    font-weight: 600;
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 2px solid #edf2f9;
+}
+
+tbody td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f1f1;
+    color: #555;
+    vertical-align: top;
+    font-size: 0.95rem;
+    word-break: break-word; /* ปรับปรุง: เพื่อป้องกันข้อความยาวล้น */
+    overflow-wrap: break-word; /* ปรับปรุง: เพื่อป้องกันข้อความยาวล้น */
+}
+
+tbody tr:hover { background-color: #f8faff; }
+
+/* Badges & Icons */
+.device-badge {
+    display: inline-block; padding: 4px 10px;
+    background: #e3f2fd; color: #1976d2;
+    border-radius: 6px; font-weight: 500; font-size: 0.85rem;
+}
+.action-btn {
+    border: none; background: none; cursor: pointer;
+    padding: 6px; font-size: 1.1rem; transition: 0.2s;
+    color: #b0b0b0;
+}
+.action-btn:hover { transform: scale(1.2); }
+.btn-edit:hover { color: var(--warning); }
+.btn-delete:hover { color: var(--danger); }
+
+/* --- Modal (Professional Box Centered) --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: none; justify-content: center; align-items: center;
+    z-index: 2000; backdrop-filter: blur(4px);
+    opacity: 0; transition: opacity 0.3s;
+}
+.modal-overlay.show { display: flex; opacity: 1; }
+
+.modal-box {
+    background: white; width: 90%; max-width: 700px;
+    border-radius: 15px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    transform: translateY(-30px); transition: transform 0.3s;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+
+.modal-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+    background: linear-gradient(to right, #ffffff, #f9f9f9);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.modal-title { font-size: 1.3rem; font-weight: 600; color: var(--dark); display: flex; align-items: center; gap: 10px; }
+.close-modal { background: none; border: none; font-size: 1.5rem; color: #aaa; cursor: pointer; transition: 0.2s; }
+.close-modal:hover { color: var(--danger); transform: rotate(90deg); }
+
+.modal-body { padding: 30px; overflow-y: auto; max-height: 75vh; }
+
+/* Grid Form */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-full { grid-column: span 2; }
+
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #444; font-size: 0.95rem; }
+.form-control {
+    width: 100%; padding: 12px 15px;
+    border: 1px solid #ddd; border-radius: 8px;
+    font-family: inherit; font-size: 0.95rem;
+    transition: all 0.2s; box-sizing: border-box;
+}
+.form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(85, 153, 255, 0.15); outline: none; }
+textarea.form-control { resize: vertical; min-height: 100px; }
+
+.modal-footer {
+    padding: 20px 30px; border-top: 1px solid #eee;
+    background: #fbfbfb; display: flex; justify-content: flex-end; gap: 12px;
+}
+.btn-cancel {
+    background: #eef2f7; color: #555; padding: 10px 25px;
+    border: none; border-radius: 8px; cursor: pointer; font-weight: 500;
+}
+.btn-save {
+    background: var(--primary); color: white; padding: 10px 25px;
+    border: none; border-radius: 8px; cursor: pointer; font-weight: 500;
+    box-shadow: 0 4px 6px rgba(85, 153, 255, 0.2);
+}
+.btn-save:hover { background: var(--primary-dark); }
+.btn-cancel:hover { background: #e0e6ed; }
+
+.loading-spinner { text-align: center; padding: 40px; color: #999; }
+
+
+/* ----------------------------------------------------------------- */
+/* --- Responsive Adjustments --- (ส่วนที่เพิ่มเข้ามา) */
+/* ----------------------------------------------------------------- */
+
+/* --- 1. Small Screens (Mobile: Max 768px) --- */
+@media (max-width: 768px) {
+    
+    .main-content {
+        padding: 5px; /* ลด padding หลักลง */
+    }
+
+    /* Page Header */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+        margin-bottom: 15px;
+        border-left: none; /* ลบเส้นด้านซ้าย */
+        border-top: 5px solid var(--primary); /* แทนที่ด้วยเส้นด้านบน */
+    }
+    .page-title {
+        margin-bottom: 15px;
+    }
+    .page-title h2 {
+        font-size: 1.4rem;
+    }
+    .page-title span {
+        font-size: 0.9rem;
+    }
+    .btn-add {
+        width: 100%; /* ทำให้ปุ่ม Add กว้างเต็ม */
+        justify-content: center;
+        padding: 10px 15px;
+        font-size: 0.95rem;
+    }
+
+    /* Toolbar (Search & Title) */
+    .toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+    .search-box {
+        width: 100%; /* ทำให้ช่องค้นหากว้างเต็ม */
+        margin-top: 10px;
+    }
+    
+    /* Table: The most critical part for responsive design */
+    table {
+        min-width: unset; /* ยกเลิก min-width เดิม */
+    }
+    
+    /* ซ่อนคอลัมน์ที่ไม่จำเป็นออกไป เพื่อประหยัดพื้นที่บนหน้าจอมือถือ */
+    thead th:nth-child(1), /* # */
+    thead th:nth-child(4), /* Serial Number */
+    thead th:nth-child(5), /* เบอร์โทร / ที่อยู่ */
+    tbody td:nth-child(1),
+    tbody td:nth-child(4),
+    tbody td:nth-child(5) {
+        display: none;
+    }
+
+    /* ปรับปรุง Padding และ Font Size ของตาราง */
+    thead th, tbody td {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+    }
+    
+    /* Modal Form Layout */
+    .modal-box {
+        width: 95%; /* ขยาย modal ให้กว้างขึ้น */
+        margin: 10px;
+    }
+    .modal-header, .modal-footer {
+        padding: 15px 20px;
+    }
+    .modal-body {
+        padding: 20px;
+    }
+    /* เปลี่ยน form grid เป็น column เดียว */
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .form-full {
+        grid-column: span 1; /* ยกเลิก form-full */
+    }
+    .form-control {
+        padding: 10px;
+    }
+}
+
+/* --- 2. Medium Screens (Tablet/Small Desktop: 769px to 1024px) --- */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* ปรับขนาดฟอนต์และ padding ของตารางเล็กน้อย */
+    thead th, tbody td {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+    
+    /* ปรับขนาดองค์ประกอบหลัก */
+    .page-header {
+        padding: 15px 25px;
+    }
+    .modal-box {
+        max-width: 600px;
+    }
+}

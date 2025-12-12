@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | System Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    
+    <div class="login-card">
+        <div class="login-header">
+            <img src="images/Logo.png" alt="GMesH Logo" class="login-logo">
+            <h2>เข้าสู่ระบบ</h2>
+        </div>
+
+        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
+            
+            <div class="form-group">
+                <input type="text" id="username" name="username" class="input-field" placeholder="Username" required>
+                <i class="fas fa-user input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" name="password" class="input-field" placeholder="Password" required>
+                <i class="fas fa-lock input-icon"></i>
+            </div>
+
+            <div class="options-row">
+                <div style="display:flex; align-items:center;">
+                    <input type="checkbox" id="remember" style="margin-right:5px;">
+                    <label for="remember">จำรหัสผ่าน</label>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button">เข้าสู่ระบบ</button>
+        </form>
+    </div>
+    
+    <script src="login.js"></script> 
+    
+    <script>
+        // โค้ด PHP ที่ถูกฝังไว้ใน HTML เพื่อรับค่าจาก login.php
+        const errorMessage = "<?php echo isset($error_msg) ? $error_msg : ''; ?>";
+        
+        if (errorMessage) {
+            // เรียกใช้ฟังก์ชันที่อยู่ใน login.js
+            showErrorAlert(errorMessage);
+        }
+    </script>
+</body>
+</html>
